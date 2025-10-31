@@ -1,0 +1,12 @@
+{
+  "name": "wp-theme-flocss-starter",
+  "version": "0.1.0",
+  "private": true,
+  "devDependencies": {
+    "sass": "^1.77.0"
+  },
+  "scripts": {
+    "dev": "sass --watch src/scss:assets/css",
+    "build": "sass src/scss:assets/css --no-source-map --style=compressed"
+  }
+}
