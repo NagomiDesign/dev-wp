@@ -1,0 +1,18 @@
+@use "../foundation/variables" as *;
+@use "../foundation/functions" as *;
+
+body {
+  font-family: $font-family_sans-serif;
+  font-size: $font-size_pc;
+  color: $color_black;
+  font-style: normal;
+  font-size: $font-size_base;
+  font-weight: 400;
+  line-height: 170%;
+  @media screen and (max-width: $width_pc) {
+    font-size: vw($font-size_base, $width_pc);
+    @media screen and (max-width: $breakpoint_tb) {
+      font-size: vw($font-size_sm);
+    }
+  }
+}

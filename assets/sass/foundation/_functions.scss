@@ -1,0 +1,112 @@
+// ==========================
+// _functions.scss
+// ユニット変換・レスポンシブ関数（Dart Sass 3 対応）
+// ==========================
+
+@use "sass:math";
+@use "sass:meta";
+@use "sass:map";
+@use "../foundation/variables" as *;
+
+// --------------------------
+// 1. strip-unit()
+// pxなどの単位を除去し、数値だけ返す
+// --------------------------
+@function strip-unit($n) {
+  @if math.is-unitless($n) {
+    @return $n;
+  }
+  @return math.div($n, 1px);
+}
+
+// --------------------------
+// 2. rem()
+// px → rem 変換（第2引数で基準指定）
+// 実プロジェクトに合わせて sp / pc のみを残す
+// --------------------------
+$rem-bases: (
+  sp: $font-size_sp,
+  pc: $font-size_pc,
+) !default;
+
+@function rem($px, $base-param: sp) {
+  $px-num: null;
+  $base-num: null;
+
+  @if meta.type-of($px) != "number" {
+    @error "rem(): first argument must be a number. Got `#{$px}`.";
+  }
+  $px-num: strip-unit($px);
+
+  @if meta.type-of($base-param) == "number" {
+    $base-num: strip-unit($base-param);
+  } @else {
+    $raw: map.get($rem-bases, $base-param);
+    @if $raw == null {
+      @error "rem(): unknown base key `#{$base-param}`.";
+    }
+    $base-num: strip-unit($raw);
+  }
+
+  @return math.div($px-num, $base-num) * 1rem;
+}
+
+// --------------------------
+// 3. vw()
+// px → vw 変換（第2引数で基準指定）
+// variables に実在するキーへ合わせる
+// --------------------------
+// 方針A：カンプ外枠で合わせる
+$vw-base: (
+  sp: $width_sp,
+  // 例: 375
+  tb: $breakpoint_tb,
+  // 例: 767
+  pc: $width_pc,
+  // 例: 1280
+) !default;
+
+// 方針B：インナー幅で合わせたい場合は上を書き換え
+// $vw-base: (
+//   sp: $sp-inner, // 例: 335
+//   pc: $pc-inner, // 例: 1180
+// ) !default;
+
+@function vw($val, $base-param: sp) {
+  $num: null;
+  $base-num: null;
+
+  @if meta.type-of($val) != "number" {
+    @error "vw(): first argument must be a number. Got `#{$val}`.";
+  }
+  $num: strip-unit($val);
+
+  @if meta.type-of($base-param) == "number" {
+    $base-num: strip-unit($base-param);
+  } @else {
+    $raw: map.get($vw-base, $base-param);
+    @if $raw == null {
+      @error "vw(): unknown base key `#{$base-param}`.";
+    }
+    $base-num: strip-unit($raw);
+  }
+
+  @return calc(#{$num} / #{$base-num} * 100vw);
+}
+
+// --------------------------
+// 4. clamp-rem()
+// px → clamp(min, fluid, max) に変換して返す
+// --------------------------
+// - $min: 最小値(px or 数値)
+// - $fluid: 中央の vw計算用の px値
+// - $max: 最大値(px or 数値)
+// - $base: デザイン幅（vw基準）: sp, pc など
+// --------------------------
+@function clamp-rem($min, $fluid, $max, $base: sp) {
+  $min-rem: rem($min, $base);
+  $max-rem: rem($max, $base);
+  $fluid-vw: vw($fluid, $base);
+
+  @return clamp(#{$min-rem}, #{$fluid-vw}, #{$max-rem});
+}

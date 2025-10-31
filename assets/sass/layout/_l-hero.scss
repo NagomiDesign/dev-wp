@@ -1,0 +1,11 @@
+@use "../foundation/variables" as *;
+@use "../foundation/functions" as *;
+.l-hero {
+  margin-top: $height_header_pc;
+  @media screen and (max-width: $width_pc) {
+    margin-top: vw($height_header_pc, $width_pc);
+    @media screen and (max-width: $breakpoint_tb) {
+      margin-top: vw($height_header_sp, $width_pc);
+    }
+  }
+}

@@ -1,0 +1,14 @@
+@use "../foundation/variables" as *;
+@use "../foundation/functions" as *;
+
+.l-breadcrumb {
+  padding-block: 11px;
+  padding-left: 180px;
+  @media screen and (max-width: $width_pc) {
+    padding-block: vw(11px, $width_pc);
+    padding-left: vw(180px, $width_pc);
+    @media screen and (max-width: $breakpoint_tb) {
+      padding: vw(10px, $width_sp) vw(13px, $width_sp);
+    }
+  }
+}

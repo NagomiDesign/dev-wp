@@ -1,0 +1,22 @@
+@use "../foundation/variables" as *;
+@use "../foundation/functions" as *;
+
+.l-section {
+  padding-block: 100px;
+  @media screen and (max-width: $width_pc) {
+    padding-block: vw(100px, $width_pc);
+    @media screen and (max-width: $breakpoint_tb) {
+      padding-block: vw(60px, $width_sp);
+    }
+  }
+}
+
+.l-section--front-news {
+  padding-block: 100px 81.5px;
+  @media screen and (max-width: $width_pc) {
+    padding-block: vw(100px, $width_pc) vw(81.5px, $width_pc);
+    @media screen and (max-width: $breakpoint_tb) {
+      padding-block: vw(60px, $width_sp);
+    }
+  }
+}
