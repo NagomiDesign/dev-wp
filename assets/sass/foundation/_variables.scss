@@ -1,14 +1,45 @@
-// 色
-$color_white: #ffffff;
-$color_black: #1a1a1a;
-$color_navy: #0d1b2a;
-$color_ivory: #f8f5f2;
-$color_silver: #c0c0c0;
-$color_gold: #d4af37;
-$color_blue-light: #e2e7e8;
-$color_gray-medium: #b8b5b2;
-$color_gray-dark: #6b6866;
-$color_red: #e30000;
+// ===========================================
+// ベースカラー定義
+// ===========================================
+$color-blue-lightest: #daeff8;
+$color-blue-light: #e6edf3;
+$color-blue-medium: #629de2;
+$color-blue-dark: #135097;
+$color-blue-teal: #42a0ad;
+$color-purple-light: #c88dec;
+$color-purple: #9c8cff;
+$color-gray-dark: #343436;
+$color-gray: #676e87;
+$color-white: #ffffff;
+
+// ===========================================
+// 用途別カラー定義
+// ===========================================
+
+// タグ
+$tag-bg: $color-blue-lightest;
+$tag-text: $color-gray-dark;
+
+// カテゴリ
+$category-blue: $color-blue-medium;
+$category-dark: $color-blue-dark;
+$category-teal: $color-blue-teal;
+$category-purple: $color-purple-light;
+$category-lilac: $color-purple;
+
+// 文字
+$text-main: $color-gray-dark;
+$text-sub: $color-gray;
+$text-link: $color-blue-dark;
+$text-inverse: $color-white;
+
+// 差し色（ボタン・ヘッダーなど）
+$accent-primary: $color-blue-dark;
+$accent-secondary: $color-blue-medium;
+
+// 地色（背景）
+$bg-light: $color-blue-light;
+$bg-accent: $color-blue-medium;
 
 // ブレイクポイント
 $breakpoint_tb: 767px;
@@ -21,42 +52,56 @@ $width_sp: 390px;
 $height_header_pc: 80px;
 $height_header_sp: 60px;
 
-// フォント
-$font-family_sans-serif: "Noto Sans JP", sans-serif;
-$font-family_serif: "Noto Serif JP", serif;
-$font-family_accent: "Lora", serif;
+// ベース層（フォントそのものを特定）
+$font-sans-noto: "Noto Sans JP", "Helvetica Neue", Helvetica, Arial, sans-serif;
+$font-sans-inter: "Inter", "Noto Sans JP", sans-serif;
+$font-serif-noto: "Noto Serif JP", serif;
+$font-zen: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+$font-mono-roboto: "Roboto Mono", "Courier New", monospace;
 
-$font-size_pc: 16px;
-$font-size_sp: 14px;
-
-$font-size_xxs: 12px;
-$font-size_xs: 14px;
-$font-size_sm: 16px;
-$font-size_base: 18px;
-$font-size_lg: 20px;
-$font-size_sslg: 2px;
-$font-size_slg: 24px;
-$font-size_xlg: 28px;
-$font-size_xxlg: 32px;
-$font-size_xl: 36px;
-$font-size_sxl: 40px;
-$font-size_xxl: 46px;
-$font-size_mxl: 48px;
-$font-size_sml: 56px;
+// フォントサイズ
+$font-size_xs: 12px;
+$font-size_sm: 14px;
+$font-size_base: 16px;
+$font-size_lg: 18px;
+$font-size_xl: 20px;
+$font-size_2xl: 24px;
+$font-size_3xl: 30px;
+$font-size_4xl: 36px;
+$font-size_5xl: 48px;
+$font-size_6xl: 60px;
+$font-size_7xl: 72px;
+$font-size_8xl: 96px;
+$font-size_9xl: 128px;
 
 // Font Weights
+$font-weight-thin: 100;
 $font-weight-light: 300;
 $font-weight-regular: 400;
 $font-weight-medium: 500;
+$font-weight-semibold: 600;
 $font-weight-bold: 700;
+$font-weight-extrabold: 800;
+$font-weight-black: 900;
 
 // Line Heights
-$line-height-very-tight: 1.1;
+// ベース倍率
 $line-height-tight: 1.2;
-$line-height-narrow: 1.25;
-$line-height-small: 1.3;
-$line-height-low: 1.4;
-$line-height-base: 1.5;
-$line-height-high: 1.6;
-$line-height-tall: 1.7;
-$line-height-loose: 1.8;
+$line-height-regular: 1.5;
+$line-height-relaxed: 1.8;
+
+// ===========================================
+// Line Heights (分類名＋数値表記)
+// ===========================================
+// Heading系
+$line-height-heading-130: 1.3; // 通常見出し
+$line-height-heading-120: 1.2; // タイトな見出し
+// Body系
+$line-height-body-160: 1.6; // 標準本文
+$line-height-body-175: 1.75; // やや広めの本文
+// Button系
+$line-height-button-130: 1.3; // 標準ボタン
+// Caption系
+$line-height-caption-140: 1.4; // キャプション
+// Lead系
+$line-height-lead-180: 1.8; // リード文（導入テキスト）
